@@ -3,11 +3,15 @@
 Builds N listings and their ground-truth rows from the config in
 data/config/plastics.py, and saves them as CSV files.
 
-Task 4 scope: the values a supplier DECLARES differ from the TRUE values in
+Declarations: the values a supplier DECLARES differ from the TRUE values in
 realistic ways (rounding, measurement noise, optimism). Ground truth never
 changes. Each company has a fixed declaration profile.
 
-Not here yet (later tasks): prices and injected mess (task 5).
+Task 5 scope: a messy raw version of the listings (listings_raw.csv) plus a
+log of every change (mess_log.csv). The clean files are unchanged.
+See data/mess.py.
+
+Not here yet: prices (no sourced data).
 
 Run from the repository root:
     python data\\generator.py
@@ -22,6 +26,7 @@ import random
 from collections import Counter
 from datetime import datetime, timedelta
 
+import mess
 from config import plastics
 
 # --- Companies, locations and posting times -------------------------------
@@ -224,10 +229,12 @@ def generate_batch(n, seed):
     return listings, truths, companies, profiles
 
 
-def write_csv(path, rows):
+def write_csv(path, rows, fieldnames=None):
     """Write a list of dictionaries as a CSV file. None becomes an empty cell."""
+    if fieldnames is None:
+        fieldnames = list(rows[0].keys())
     with open(path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
         writer.writeheader()
         writer.writerows(rows)
 
@@ -254,11 +261,24 @@ def main():
         for cid in companies
     ])
 
+    # The messy raw version, plus a log of every change. Own random stream,
+    # so the clean files above are exactly what they were before.
+    mess_rng = random.Random(f"mess-{args.seed}")
+    raw_rows, events = mess.inject_mess(mess_rng, listings, REFERENCE_DATE)
+    raw_path = os.path.join(args.out, "listings_raw.csv")
+    log_path = os.path.join(args.out, "mess_log.csv")
+    write_csv(raw_path, raw_rows, mess.RAW_COLUMNS)
+    write_csv(log_path, events, mess.EVENT_COLUMNS)
+
     mix = Counter(row["polymer_type"] for row in listings)
     profile_mix = Counter(profiles.values())
+    kinds = Counter(event["kind"] for event in events)
     print(f"Wrote {len(listings)} listings to {listings_path}")
     print(f"Wrote {len(truths)} ground-truth rows to {truth_path}")
     print(f"Wrote {len(companies)} companies to {companies_path}")
+    print(f"Wrote {len(raw_rows)} raw rows to {raw_path}")
+    print(f"Wrote {len(events)} mess events to {log_path}")
+    print("Mess by kind:", dict(sorted(kinds.items())))
     print("Polymer mix:", dict(sorted(mix.items())))
     print("Declaration profiles:", dict(sorted(profile_mix.items())))
     print("First listing:", listings[0])
