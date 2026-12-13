@@ -25,6 +25,4 @@ SELECT
     declared_moisture_pct, declared_contamination_pct, declared_iv_dl_g,
     declared_mfi, declared_mfi_temp_c, declared_mfi_load_kg,
     posted_at
-FROM silver.step1_text
-JOIN (SELECT _row_id AS rid, quantity, quantity_unit FROM bronze.listings) q
-  ON q.rid = step1_text._row_id;
+FROM silver.step1_text;
