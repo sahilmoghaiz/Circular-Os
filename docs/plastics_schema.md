@@ -1,4 +1,4 @@
-# Plastics schema (version 1, draft)
+# Plastics schema (version 1.1, draft)
 
 Table definitions for the plastics pilot industry (PET, HDPE, PP).
 This is the template for the other industries, which will follow the same
@@ -20,6 +20,9 @@ truth, so real constraint violations can be counted.
 
 ## Notes from real datasheets
 
+- MFI does not apply to PET. Real PET flake sheets grade by intrinsic
+  viscosity (IV, in dL/g) instead, so PET listings leave the MFI fields empty
+  and use the IV field. MFI applies to HDPE and PP only.
 - Melt flow index (MFI) is only meaningful with its test conditions
   (temperature and load). Real sheets use different conditions
   (for example 190 C / 2.16 kg for HDPE, 230 C / 2.16 kg for PP), and a
@@ -47,7 +50,8 @@ What the supplier declares.
 | price_per_kg | number | required if fixed, empty if free |
 | declared_moisture_pct | number | 0 to 100 |
 | declared_contamination_pct | number | 0 to 100 |
-| declared_mfi | number | greater than 0 |
+| declared_iv_dl_g | number | PET only, greater than 0 |
+| declared_mfi | number | HDPE and PP only, greater than 0 |
 | declared_mfi_temp_c | number | required if declared_mfi is present |
 | declared_mfi_load_kg | number | required if declared_mfi is present |
 | declared_color | text | one of clear, mixed, white, blue, green, black, other |
@@ -59,8 +63,9 @@ Generator and evaluation only. Never read by the pipeline.
 
 Same quality fields as supplier_listings, prefixed `true_` instead of
 `declared_`, one row per listing:
-`listing_id`, `true_moisture_pct`, `true_contamination_pct`, `true_mfi`,
-`true_mfi_temp_c`, `true_mfi_load_kg`, `true_color`.
+`listing_id`, `true_moisture_pct`, `true_contamination_pct`, `true_iv_dl_g`
+(PET only), `true_mfi`, `true_mfi_temp_c`, `true_mfi_load_kg` (HDPE and PP
+only), `true_color`.
 
 ## Table 3: documents
 
