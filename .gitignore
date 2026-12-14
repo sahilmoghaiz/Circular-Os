@@ -252,3 +252,6 @@ rootkey.csv
 *.key
 *.p12
 secrets/
+
+# Local-only notification settings (real email addresses)
+*.local.json
