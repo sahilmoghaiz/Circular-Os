@@ -1,0 +1,4 @@
+{
+  "sender": "you@example.com",
+  "recipients": ["you+a@example.com", "you+b@example.com"]
+}
