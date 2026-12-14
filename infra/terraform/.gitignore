@@ -1,0 +1,5 @@
+# Terraform working files. The lock file (.terraform.lock.hcl) is deliberately NOT ignored.
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
