@@ -92,6 +92,8 @@ WHERE e.`property` IN ('moisture','contamination')
    OR (l.polymer_type = 'PET'              AND e.`property` = 'iv')
    OR (l.polymer_type IN ('HDPE','PP')     AND e.`property` = 'mfi');
 
+ALTER TABLE gold.property_evidence ADD PRIMARY KEY (listing_id, property_name);
+
 ALTER TABLE gold.property_evidence
     ADD COLUMN gap_abs DECIMAL(14,5) NULL,   -- how far the declared value sits from the evidence
     ADD COLUMN gap_rel DECIMAL(14,5) NULL;   -- the same, as a fraction of the declared value
@@ -106,12 +108,11 @@ SET gap_abs = CASE
         WHEN evidence_level = 'flagged' AND lo IS NOT NULL AND hi IS NOT NULL
              THEN GREATEST(lo - declared_value, declared_value - hi, 0)
         ELSE NULL
-    END;
+    END
+WHERE listing_id <> '';   -- matches every row; names a key column so MySQL Workbench safe-update mode accepts it
 UPDATE gold.property_evidence
 SET gap_rel = gap_abs / NULLIF(ABS(declared_value), 0)
-WHERE gap_abs IS NOT NULL;
-
-ALTER TABLE gold.property_evidence ADD PRIMARY KEY (listing_id, property_name);
+WHERE listing_id <> '' AND gap_abs IS NOT NULL;
 
 -- =====================================================================
 -- 5. gold.listings : valid listings plus a one-row evidence summary each
