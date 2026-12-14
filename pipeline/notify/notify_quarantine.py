@@ -24,7 +24,7 @@ PROFILE = "circularos"
 
 # Plain-language explanation per rule. {v} is the offending value, {reason} the stored reason text.
 MESSAGES = {
-    "R01": "A required field is empty: {v}. Please fill it in and resubmit.",
+    "R01": "{reason}. Please fill it in and resubmit.",
     "R02": "The company ID '{v}' is not registered with us. Please check the ID.",
     "R03": "The quantity must be greater than zero (you entered {v}).",
     "R04": "The posting date ({v}) is in the future. Please correct the date.",
