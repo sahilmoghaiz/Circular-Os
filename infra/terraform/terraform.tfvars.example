@@ -1,0 +1,4 @@
+# Copy this file to terraform.tfvars (which Git ignores) and put your own addresses in it.
+# NEVER commit real addresses.
+sender_email        = "you+sender@gmail.com"
+notification_emails = ["you+a@gmail.com", "you+b@gmail.com", "you+c@gmail.com"]
