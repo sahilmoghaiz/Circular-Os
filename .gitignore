@@ -258,3 +258,4 @@ secrets/
 
 # Third-party datasheets are used locally, never committed (see data/datasheets/manifest.csv)
 data/datasheets/pdf/
+data/datasheets/text/
