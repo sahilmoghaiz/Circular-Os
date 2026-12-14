@@ -143,7 +143,8 @@ def main():
                 cells.append(dict(model=m, sheet_id=sheet, property=prop, label_status=lab["status"],
                                   n_runs=len(views), unanimous=(len(sigs) == 1), majority=top_sig,
                                   outcome=outcome, value_ok=vok, strict_ok=sok, grounded=grounded,
-                                  label=str(lab["shape"]), answer=str(rep["shape"])))
+                                  label=str(lab["shape"]) + (f" @{lab['temp']}C/{lab['load']}kg" if prop == "melt_flow" else ""),
+                                  answer=str(rep["shape"]) + (f" @{rep['temp']}C/{rep['load']}kg" if prop == "melt_flow" else "")))
 
     with open(SHEETS / "scores_cells.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, cells[0].keys())
