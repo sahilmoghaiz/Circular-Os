@@ -8,6 +8,7 @@ Features (all computed from the model's own output + the datasheet text, never f
   F3 unusual_condition melt flow tested at a temperature that is not normal for that polymer (HDPE 190C, PP 230C)
   F4 evidence_missing  at least one run's evidence quote does not appear in the datasheet text
   F5 unit_flagged      at least one run set unit_ok=false
+  F6 models_disagree   a second model's majority answer for the same cell is different
 
 The labels are used ONLY at the end, to count how many true errors each feature catches.
 HONEST CAVEAT (also for the paper): the plausible bounds are physical limits written down from domain
@@ -59,6 +60,7 @@ def main():
                 runs[(r["model"], r["sheet_id"])][r["run"]] = r["parsed"]
 
     rows = []
+    majority = {}
     for (m, sheet), answers in sorted(runs.items()):
         for prop in PROPS[polymer[sheet]]:
             key = (m, sheet, prop)
@@ -68,6 +70,7 @@ def main():
             sigs = Counter(signature(v) for v in views)
             top = sigs.most_common(1)[0][0]
             rep = next(v for v in views if signature(v) == top)
+            majority[key] = top
             cell = scored[key]
             st = cell["label_status"]
             error = ((st == "stated" and cell["strict_ok"] != "True") or
@@ -83,6 +86,11 @@ def main():
                 F5_unit_flagged=any(v["unit_ok"] is False for v in views if v["shape"] is not None),
             )
             rows.append(dict(model=m, sheet_id=sheet, property=prop, label_status=st, error=error, **feats))
+
+    for r in rows:
+        others = [majority[(m2, r["sheet_id"], r["property"])] for m2 in {k[0] for k in majority}
+                  if m2 != r["model"] and (m2, r["sheet_id"], r["property"]) in majority]
+        r["F6_models_disagree"] = bool(others) and any(o != majority[(r["model"], r["sheet_id"], r["property"])] for o in others)
 
     with open(SHEETS / "uncertainty_cells.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, rows[0].keys())
@@ -108,6 +116,24 @@ def main():
         for r in mr:
             if (r["F2_implausible"] or r["F3_unusual_condition"]) and not r["error"]:
                 print(f"   - {r['sheet_id']:10s} {r['property']:20s} F2={r['F2_implausible']} F3={r['F3_unusual_condition']}")
+    models = sorted({r["model"] for r in rows})
+    if len(models) >= 2:
+        a, b = models[0], models[1]
+        ra = {(r["sheet_id"], r["property"]): r for r in rows if r["model"] == a}
+        rb = {(r["sheet_id"], r["property"]): r for r in rows if r["model"] == b}
+        keys = sorted(set(ra) & set(rb))
+        both_ok = [k for k in keys if not ra[k]["F6_models_disagree"] and not ra[k]["error"] and not rb[k]["error"]]
+        both_bad = [k for k in keys if not ra[k]["F6_models_disagree"] and ra[k]["error"] and rb[k]["error"]]
+        differ = [k for k in keys if ra[k]["F6_models_disagree"]]
+        differ_bad = [k for k in differ if ra[k]["error"] or rb[k]["error"]]
+        print("=" * 78 + f"\nCROSS-MODEL ({a} vs {b}), {len(keys)} cells")
+        print(f"   models agree, both right : {len(both_ok)}")
+        print(f"   models agree, both WRONG : {len(both_bad)}   <- no cross-check can catch these")
+        for k in both_bad:
+            print(f"      - {k[0]:10s} {k[1]}")
+        print(f"   models differ            : {len(differ)}  (at least one wrong in {len(differ_bad)})")
+        pairs = [k for k in keys if ra[k]["error"] or rb[k]["error"]]
+        print(f"   cells where at least one model is wrong: {len(pairs)}; flagged by 'models differ': {len(differ_bad)}")
     print(f"\nper-cell flags written to {SHEETS / 'uncertainty_cells.csv'}")
 
 
