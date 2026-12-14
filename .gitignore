@@ -262,3 +262,4 @@ data/datasheets/text/
 data/datasheets/extractions.jsonl
 data/datasheets/scores_cells.csv
 data/datasheets/uncertainty_cells.csv
+data/datasheets/declared_listings.csv
