@@ -6,7 +6,7 @@ This script sends one tiny request (max 10 output tokens, a few dozen tokens in 
 candidate, trying the plain id and then the eu.-prefixed id, and prints what happened.
 Cost: a fraction of a cent for the whole run.
 
-Run from the project root:   python pipeline\genai\probe_models.py
+Run from the project root:   python pipeline/genai/probe_models.py
 """
 import boto3
 from botocore.exceptions import ClientError
