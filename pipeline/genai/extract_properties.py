@@ -88,6 +88,21 @@ def parse_json(raw):
                 return None, f"json_error: {e}"
         return None, "no_json_found"
 
+def converse_with_backoff(client, model_id, prompt, temperature, tries=5):
+    for attempt in range(tries):
+        try:
+            return client.converse(
+                modelId=model_id,
+                system=[{"text": SYSTEM}],
+                messages=[{"role": "user", "content": [{"text": prompt}]}],
+                inferenceConfig={"maxTokens": 1500, "temperature": temperature},
+            )
+        except Exception as e:
+            if "Throttling" in type(e).__name__ + str(e) and attempt < tries - 1:
+                time.sleep(5 * (attempt + 1))          # 5s, 10s, 15s, 20s
+                continue
+            raise
+
 def est_tokens(s):                      # crude: about 3.5 characters per token
     return int(len(s) / 3.5) + 1
 
@@ -116,7 +131,7 @@ def main():
         with open(OUT_FILE, encoding="utf-8") as f:
             for line in f:
                 r = json.loads(line)
-                if not r.get("mock"):
+                if not r.get("mock") and r.get("parsed"):      # failed calls are retried
                     done.add((r["sheet_id"], r["model"], r["run"]))
 
     jobs = [(u, m, r) for m in models for u in units for r in range(1, a.runs + 1)
@@ -148,13 +163,9 @@ def main():
                 if used >= a.max_total_tokens:
                     print(f"token budget reached after {n-1} calls - stopping")
                     break
+                time.sleep(0.7)                                 # stay under the rate limit
                 try:
-                    resp = client.converse(
-                        modelId=MODELS[m],
-                        system=[{"text": SYSTEM}],
-                        messages=[{"role": "user", "content": [{"text": prompts[u]}]}],
-                        inferenceConfig={"maxTokens": 1500, "temperature": a.temperature},
-                    )
+                    resp = converse_with_backoff(client, MODELS[m], prompts[u], a.temperature)
                     raw = resp["output"]["message"]["content"][0].get("text", "")
                     tin, tout, err = resp["usage"]["inputTokens"], resp["usage"]["outputTokens"], None
                 except Exception as e:
