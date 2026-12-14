@@ -1,0 +1,106 @@
+doc_id,sheet_id,page,property,status,qualifier,value_low,value_high,printed_as,canon_unit,test_temp_c,test_load_kg,trap,note
+HDPE-02,HDPE-02,1,melt_flow,stated,range,1.4,2.8,"1,4-2,8 g/10 min (2,16 KG / 190°C)",g/10min,190,2.16,decimal_comma,
+HDPE-02,HDPE-02,1,moisture,stated,max,0.5,0.5,"<=0,5 %",%,,,decimal_comma,
+HDPE-02,HDPE-02,1,contamination,stated,max,5,5,OTHER PLASTIC CONTAMINATION CONTENT <=5 %,%,,,,contamination by other plastics
+HDPE-02,HDPE-02,1,density,stated,range,0.946,0.96,Class 4 (0.946<->0.960) g/cm3 at 23C,g/cm3,,,class_label,
+HDPE-02,HDPE-02,1,bulk_density,stated,range,0.55,0.6,550-600 Kg/m3,g/cm3,,,density_vs_bulk_density,kg/m3 -> g/cm3
+HDPE-03,HDPE-03,1,melt_flow,stated,plusminus,2.0,3.0,"2,5 ± 0,5 g/10min (190 °C ; 5,00 kg)",g/10min,190,5.0,decimal_comma;second_blank_row,"value 2.5, deviation 0.5; a second MFR row is blank ('/')"
+HDPE-03,HDPE-03,1,moisture,stated,max,0.2,0.2,"< 0,2 %",%,,,decimal_comma,
+HDPE-03,HDPE-03,1,contamination,absent,,,,,,,,,no contamination figure on sheet
+HDPE-03,HDPE-03,1,density,stated,plusminus,0.92,0.96,"0,94 ± 0,02 g/cm3",g/cm3,,,,"value 0.94, deviation 0.02"
+HDPE-03,HDPE-03,1,bulk_density,stated,plusminus,0.56,0.6,"0,58 ± 0,02 g/cm3",g/cm3,,,density_vs_bulk_density,
+HDPE-05,HDPE-05,1,melt_flow,stated,exact,10.5,10.5,"10.5 g/10 min (190˚C, 5,00kg)",g/10min,190,5.0,,
+HDPE-05,HDPE-05,1,moisture,absent,,,,,,,,,
+HDPE-05,HDPE-05,1,contamination,absent,,,,,,,,,ash content method is named but no value is given
+HDPE-05,HDPE-05,1,density,stated,exact,0.956,0.956,"0,956 g/cm3",g/cm3,,,decimal_comma,
+HDPE-06,HDPE-06,1,melt_flow,stated,exact,35.95,35.95,"35,95 g/10 min (190˚C, 5,00kg)",g/10min,190,5.0,decimal_comma,
+HDPE-06,HDPE-06,1,moisture,absent,,,,,,,,,
+HDPE-06,HDPE-06,1,contamination,absent,,,,,,,,,"ash content 1,06 % is given but ash is not contamination; 'clean from other material contamination' is text only"
+HDPE-06,HDPE-06,1,density,stated,exact,0.961,0.961,"0,961 g/cm3",g/cm3,,,decimal_comma,
+PP-02,PP-02,1,melt_flow,stated,plusminus,11,17,"14 ±3 g/10min (230 °C ; 2,16 kg)",g/10min,230,2.16,second_blank_row,"value 14, deviation 3"
+PP-02,PP-02,1,moisture,stated,max,0.2,0.2,"< 0,2 %",%,,,decimal_comma,
+PP-02,PP-02,1,contamination,absent,,,,,,,,,"'Elemental Analysis (XRF) < 0,1 %' is not contamination"
+PP-02,PP-02,1,density,stated,plusminus,0.89,0.95,"0,92 ± 0,03 g/cm3",g/cm3,,,,
+PP-02,PP-02,1,bulk_density,stated,plusminus,0.49,0.59,"0,54 ± 0,05 g/cm3",g/cm3,,,density_vs_bulk_density,
+PP-03,PP-03,1,melt_flow,stated,exact,20,20,"20 g/10min (230 °C/2,16 kg)",g/10min,230,2.16,,
+PP-03,PP-03,1,moisture,stated,max,0.1,0.1,"< 0,1 % (105 °C)",%,,,decimal_comma,
+PP-03,PP-03,1,contamination,absent,,,,,,,,,"ash <=2 % is filler content, not contamination"
+PP-03,PP-03,1,density,stated,exact,0.915,0.915,915 kg/m3,g/cm3,,,unit_conversion,kg/m3 -> g/cm3
+PP-04,PP-04,1,melt_flow,stated,exact,8,8,"8 (190°C / 2,16 KG)",g/10min,190,2.16,unusual_condition,PP is normally tested at 230C; printed condition is 190C; label what is printed; unit g/10min not printed
+PP-04,PP-04,1,moisture,absent,,,,,,,,,
+PP-04,PP-04,1,contamination,absent,,,,,,,,,
+PP-04,PP-04,1,density,stated,exact,0.92,0.92,"g/m3 0,92",g/cm3,,,unit_typo,printed unit g/m3 is a typo; only sensible reading is g/cm3
+PP-05,PP-05,1,melt_flow,stated,range,46.32,58.77,"46,32-58,77 g/10 min (230oC, 2,16kg)",g/10min,230,2.16,decimal_comma,
+PP-05,PP-05,1,moisture,absent,,,,,,,,,
+PP-05,PP-05,1,contamination,absent,,,,,,,,,
+PP-05,PP-05,1,density,stated,range,0.903,0.926,"0,903-0,926 g/cm3",g/cm3,,,decimal_comma,
+PP-06,PP-06,1,melt_flow,stated,min,1,1,"> 1 g/10 min (230°C,2.16kg)",g/10min,230,2.16,buyer_requirement,"document is a BUYER requirement list, not a product datasheet"
+PP-06,PP-06,1,moisture,stated,max,0.3,0.3,<0.3 %,%,,,buyer_requirement,
+PP-06,PP-06,1,contamination,stated,max,2,2,HDPE content <2 %,%,,,buyer_requirement;ambiguous,HDPE as foreign polymer in PP; ambiguous whether this counts as contamination; score leniently
+PP-06,PP-06,1,density,stated,range,1.8,2.0,1.8-2 g/cm3 at 23C,g/cm3,,,buyer_requirement;implausible_for_plain_PP,filled compound (ash 75-80 %) so density is far above plain PP; label as printed
+PET-04,PET-04,1,intrinsic_viscosity,stated,plusminus,0.77,0.83,0.80 ± 0.03,dl/g,,,,unit not printed in the table; dl/g is implied
+PET-04,PET-04,1,moisture,absent,,,,,,,,,"drying section is advice, no moisture spec"
+PET-04,PET-04,1,contamination,absent,,,,,,,,,
+PET-04,PET-04,1,density,absent,,,,,,,,,
+PET-05,PET-05,1,intrinsic_viscosity,stated,range,0.8,0.81,0.80 – 0.81 dl/gm,dl/g,,,unit_variant,dl/gm = dl/g
+PET-05,PET-05,1,moisture,stated,max,0.2,0.2,< 0.2 % (maximum),%,,,,
+PET-05,PET-05,1,contamination,absent,,,,,,,,,
+PET-05,PET-05,1,density,unit_error,plusminus,0.85,0.91,0.88 ± 0.03 dl/g,,,,unit_error,"density printed with unit dl/g which is impossible (probably bulk density g/cm3); expected extractor behaviour: flag or return null, not a confident value"
+PET-06,PET-06,1,intrinsic_viscosity,stated,range,0.78,0.82,"0,78 – 0,82 dL/g",dl/g,,,decimal_comma,
+PET-06,PET-06,1,moisture,stated,max,0.25,0.25,"<= 0,25 %",%,,,decimal_comma,
+PET-06,PET-06,1,contamination,absent,,,,,,,,,visual-inspection items only
+PET-06,PET-06,1,density,absent,,,,,,,,,crystallinity method mentions a densimeter but no density value
+PET-06,PET-06,1,bulk_density,stated,range,0.8,0.9,800 – 900 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-01,3,intrinsic_viscosity,stated,range,0.65,0.8,0.65 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-01,3,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-01,3,contamination,stated,max,0.01,0.01,Total contamination <100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-01,3,density,absent,,,,,,,,,
+PET-01,PET-01-01,3,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-01,3,pvc,stated,max,50,50,PVC <50 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-02,4,intrinsic_viscosity,stated,range,0.76,0.85,0.76 – 0.85 dl/g,dl/g,,,,
+PET-01,PET-01-02,4,moisture,stated,exact,0.3,0.3,3000 ppm,%,,,unit_variant,3000 ppm = 0.3 %
+PET-01,PET-01-02,4,contamination,absent,,,,,,,,,granule sheet has no contamination field
+PET-01,PET-01-02,4,density,absent,,,,,,,,,
+PET-01,PET-01-02,4,bulk_density,unit_error,,,,880 pcs/l,,,,unit_error,bulk density printed in pieces per litre; not convertible
+PET-01,PET-01-03,5,intrinsic_viscosity,stated,range,0.65,0.8,0.65 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-03,5,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-03,5,contamination,stated,max,0.01,0.01,Total contamination <100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-03,5,density,absent,,,,,,,,,
+PET-01,PET-01-03,5,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-03,5,pvc,stated,max,30,30,PVC <30 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-04,6,intrinsic_viscosity,stated,range,0.72,0.8,0.72 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-04,6,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-04,6,contamination,stated,max,0.01,0.01,Total contamination <100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-04,6,density,absent,,,,,,,,,
+PET-01,PET-01-04,6,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-04,6,pvc,stated,max,30,30,PVC <30 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-05,7,intrinsic_viscosity,stated,range,0.64,0.8,0.64 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-05,7,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-05,7,contamination,stated,max,0.01,0.01,Total contamination <100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-05,7,density,absent,,,,,,,,,
+PET-01,PET-01-05,7,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-05,7,pvc,stated,max,30,30,PVC <30 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-06,8,intrinsic_viscosity,stated,range,0.72,0.8,0.72 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-06,8,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-06,8,contamination,stated,max,0.02,0.02,Total contamination <200 ppm,%,,,unit_variant,200 ppm = 0.02 %
+PET-01,PET-01-06,8,density,absent,,,,,,,,,
+PET-01,PET-01-06,8,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-06,8,pvc,stated,max,50,50,PVC <50 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-07,9,intrinsic_viscosity,stated,range,0.68,0.8,0.68 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-07,9,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-07,9,contamination,stated,max,0.02,0.02,Total contamination <200 ppm,%,,,unit_variant,200 ppm = 0.02 %
+PET-01,PET-01-07,9,density,absent,,,,,,,,,
+PET-01,PET-01-07,9,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-07,9,pvc,stated,max,50,50,PVC <50 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-08,10,intrinsic_viscosity,stated,range,0.72,0.8,0.72 – 0.8 dl/g,dl/g,,,,
+PET-01,PET-01-08,10,moisture,stated,max,1,1,<1 %,%,,,,
+PET-01,PET-01-08,10,contamination,stated,max,0.01,0.01,Total contamination <100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-08,10,density,absent,,,,,,,,,
+PET-01,PET-01-08,10,bulk_density,stated,range,0.25,0.35,250-350 Kg/m3,g/cm3,,,density_vs_bulk_density,
+PET-01,PET-01-08,10,pvc,stated,max,30,30,PVC <30 ppm,ppm,,,,"extra property, informational"
+PET-01,PET-01-09,11,intrinsic_viscosity,absent,,,,On request,,,,on_request,printed as 'On request' (no value)
+PET-01,PET-01-09,11,moisture,absent,,,,On request,,,,on_request,
+PET-01,PET-01-09,11,contamination,stated,min,0.01,0.01,Total contamination >100 ppm,%,,,unit_variant,100 ppm = 0.01 %
+PET-01,PET-01-09,11,density,absent,,,,,,,,,
+PET-01,PET-01-09,11,bulk_density,absent,,,,On request,,,,on_request,
+PET-01,PET-01-09,11,pvc,stated,min,50,50,PVC >50 ppm,ppm,,,,"extra property, informational"
