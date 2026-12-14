@@ -260,3 +260,4 @@ secrets/
 data/datasheets/pdf/
 data/datasheets/text/
 data/datasheets/extractions.jsonl
+data/datasheets/scores_cells.csv
