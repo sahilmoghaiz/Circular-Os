@@ -82,3 +82,54 @@ resource "aws_s3_bucket_lifecycle_configuration" "raw" {
     }
   }
 }
+
+# ---------------------------------------------------------------------------
+# Step 10e: bucket that stores Terraform's own state file (remote state).
+# The backend block in backend.tf (step 10f) points at this bucket.
+# prevent_destroy: Terraform refuses to delete it, because losing it means losing track of everything.
+# ---------------------------------------------------------------------------
+resource "aws_s3_bucket" "tfstate" {
+  bucket        = "${local.name_prefix}-tfstate"
+  force_destroy = false
+
+  lifecycle {
+    prevent_destroy = true
+  }
+
+  tags = {
+    Stage = "tfstate"
+  }
+}
+
+resource "aws_s3_bucket_public_access_block" "tfstate" {
+  bucket = aws_s3_bucket.tfstate.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "tfstate" {
+  bucket = aws_s3_bucket.tfstate.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm = "AES256"
+    }
+  }
+}
+
+# Versioning lets us roll the state file back if something goes wrong.
+resource "aws_s3_bucket_versioning" "tfstate" {
+  bucket = aws_s3_bucket.tfstate.id
+
+  versioning_configuration {
+    status = "Enabled"
+  }
+}
+
+output "tfstate_bucket" {
+  description = "Bucket holding Terraform's state file."
+  value       = aws_s3_bucket.tfstate.bucket
+}
