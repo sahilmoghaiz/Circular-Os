@@ -224,3 +224,31 @@ __marimo__/
 
 # CircularOS: generated data is not committed
 data/output/
+
+# CircularOS: secrets and cloud state must never be committed
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+.terraformrc
+terraform.rc
+# (keep .terraform.lock.hcl committed: it pins provider versions)
+
+# AWS keys and credential exports
+.aws/
+credentials
+*accessKeys*.csv
+*access_keys*.csv
+*_credentials.csv
+rootkey.csv
+
+# Keys and certificates
+*.pem
+*.key
+*.p12
+secrets/
