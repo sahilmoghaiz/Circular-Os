@@ -110,3 +110,53 @@ MFI_RANGES = {
 
 # Not set yet, deliberately. Needs real sourced data before we choose values.
 PRICE_PER_KG = None  # TODO: find sourced market price data
+
+
+# --- Recipient requirement templates (used by data/generate_requirements.py) ---
+# A recipient (a recycler or converter) wants material that meets a spec. Each template is
+# modelled on a spec we READ in a real public datasheet (ids refer to data/datasheets/manifest.csv).
+# The windows are clipped to what the synthetic listings can actually contain (see QUALITY_RANGES).
+# basis = "sheet": numbers follow the cited sheet.  basis = "assumption": our own choice.
+REQUIREMENT_TEMPLATES = {
+    "PET": [
+        {"name": "bottle-grade flake, strict", "iv_min": 0.76, "iv_max": 0.80, "moisture_max": 0.2,
+         "contamination_max": 0.1, "basis": "sheet",
+         "source": "PET-05 / PET-06 (IV 0.78-0.82, moisture <= 0.2-0.25%); contamination limit is an assumption"},
+        {"name": "bottle-grade flake, standard", "iv_min": 0.72, "iv_max": 0.80, "moisture_max": 1.0,
+         "contamination_max": 0.2, "basis": "sheet",
+         "source": "PET-01 VANDEN flakes (IV 0.72-0.80, moisture < 1%); contamination limit is an assumption"},
+        {"name": "sheet/fibre flake, loose", "iv_min": 0.64, "iv_max": 0.80, "moisture_max": 1.0,
+         "contamination_max": 0.5, "basis": "sheet",
+         "source": "PET-01 VANDEN flakes (IV 0.64-0.80, moisture < 1%); contamination limit is an assumption"},
+    ],
+    "HDPE": [
+        {"name": "closure-grade, tight MFR", "mfi_temp_c": 190, "mfi_load_kg": 2.16, "mfi_min": 1.4, "mfi_max": 2.8,
+         "moisture_max": 0.5, "contamination_max": 2.0, "basis": "sheet",
+         "source": "HDPE-02 SACMI (MFR 1.4-2.8 at 190C/2.16kg, moisture <= 0.5%); contamination limit from Attero (< 2%)"},
+        {"name": "extrusion grade 190C/5kg", "mfi_temp_c": 190, "mfi_load_kg": 5.0, "mfi_min": 2.0, "mfi_max": 3.0,
+         "moisture_max": 0.2, "contamination_max": 2.0, "basis": "sheet",
+         "source": "HDPE-03 Interzero recythen HDPE 2.5 (2.5 +/- 0.5 at 190C/5kg, moisture < 0.2%)"},
+        {"name": "high-flow regrind 190C/5kg", "mfi_temp_c": 190, "mfi_load_kg": 5.0, "mfi_min": 8.0, "mfi_max": 36.0,
+         "moisture_max": 1.0, "contamination_max": 2.0, "basis": "sheet",
+         "source": "HDPE-05 and HDPE-06 plasticker sheets (MFI 10.5 and 35.95 at 190C/5kg)"},
+    ],
+    "PP": [
+        {"name": "injection grade, mid MFR", "mfi_temp_c": 230, "mfi_load_kg": 2.16, "mfi_min": 11.0, "mfi_max": 17.0,
+         "moisture_max": 0.2, "contamination_max": 5.0, "basis": "sheet",
+         "source": "PP-02 Interzero recythen PP (14 +/- 3 at 230C/2.16kg, moisture < 0.2%)"},
+        {"name": "injection grade, higher MFR", "mfi_temp_c": 230, "mfi_load_kg": 2.16, "mfi_min": 17.0, "mfi_max": 25.0,
+         "moisture_max": 0.2, "contamination_max": 5.0, "basis": "sheet",
+         "source": "PP-03 Borealis/mtm Purpolen (MFR 20 at 230C/2.16kg, moisture < 0.1%)"},
+        {"name": "high-flow regrind", "mfi_temp_c": 230, "mfi_load_kg": 2.16, "mfi_min": 30.0, "mfi_max": 45.0,
+         "moisture_max": 0.3, "contamination_max": 5.0, "basis": "sheet",
+         "source": "PP-05 plasticker buckets regrind (MFI 46-59) clipped to listing range; PP-06 moisture < 0.3%"},
+    ],
+}
+
+# Recipient generation parameters. All basis = assumption.
+RECIPIENT_COUNT = 16               # of the 40 companies, some also act as recipients
+REQUIREMENT_LINES_PER_RECIPIENT = (1, 2)
+DEMAND_KG = {"min": 40000, "max": 160000}     # sized so total demand is about 40% of total supply
+MAX_DISTANCE_KM = 1500
+TOLERANCE_PCT = 20                 # within 20% beyond a limit: "conditionally compatible" (extra drying, blending)
+ROAD_FACTOR = 1.3                  # road distance = 1.3 x straight-line distance
