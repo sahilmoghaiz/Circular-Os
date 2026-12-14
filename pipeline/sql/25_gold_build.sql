@@ -111,7 +111,7 @@ SET gap_abs = CASE
     END
 WHERE listing_id <> '';   -- matches every row; names a key column so MySQL Workbench safe-update mode accepts it
 UPDATE gold.property_evidence
-SET gap_rel = gap_abs / NULLIF(ABS(declared_value), 0)
+SET gap_rel = ROUND(gap_abs / NULLIF(ABS(declared_value), 0), 5)
 WHERE listing_id <> '' AND gap_abs IS NOT NULL;
 
 -- =====================================================================
