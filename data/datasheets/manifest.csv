@@ -1,0 +1,19 @@
+doc_id,polymer,supplier,spare,source_url,filename
+HDPE-01,HDPE,Attero,no,https://www.attero.nl/upload/docs/datasheet-hdpe-postconsumer-regrind.pdf,HDPE-01_attero_regrind.pdf
+HDPE-02,HDPE,SACMI (Purecap Red),no,https://sacmi.com/sharedcontent/media/Documents/Closures_Preforms_Containers/TECHNICAL-DATA-SHEET-PURECAP-RED.pdf,HDPE-02_sacmi_purecap_red.pdf
+HDPE-03,HDPE,Interzero (recythen HDPE 2.5),no,https://www.interzero.de/fileadmin/PDF/Technische_Produktdatenblaetter/Recythen_HDPE_2.5_EN.pdf,HDPE-03_interzero_recythen_2-5.pdf
+HDPE-04,HDPE,Veolia (multithene 1062),no,https://www.veolia.de/sites/g/files/dvc2511/files/document/2023/03/Doc-QM-Spec%20multithene%201062.pdf,HDPE-04_veolia_multithene_1062.pdf
+HDPE-05,HDPE,plasticker listing (waste bin mix regrind),no,https://plasticker.de/docs/recybase/44442_1761040631.pdf,HDPE-05_plasticker_bin_mix.pdf
+HDPE-06,HDPE,plasticker listing (rocket shells regrind),yes,https://plasticker.de/docs/recybase/44442_1756367453.pdf,HDPE-06_plasticker_rocket_shells.pdf
+PP-01,PP,Attero,no,https://www.attero.nl/upload/docs/datasheet-pp-postconsumer-regrind.pdf,PP-01_attero_regrind.pdf
+PP-02,PP,Interzero (recythen PP),no,https://interzero.de/fileadmin/Leistungen_2.0/Kunststoffrecycling/PDF/TDS_recythen_R__PP_en.pdf,PP-02_interzero_recythen_pp.pdf
+PP-03,PP,Borealis (Purpolen PP),no,https://www.borealisgroup.com/storage/Datasheets/purpolen/10059650.pdf,PP-03_borealis_purpolen.pdf
+PP-04,PP,plasticker listing (PP regranulate black),no,https://plasticker.de/docs/recybase/36569_1741763657.pdf,PP-04_plasticker_regranulate_black.pdf
+PP-05,PP,plasticker listing (PP buckets regrind RG33),no,https://plasticker.de/docs/recybase/42911_1720101164.pdf,PP-05_plasticker_buckets_rg33.pdf
+PP-06,PP,plasticker listing (Sinox requirement sheet),yes,https://plasticker.de/docs/recybase/42077_1734692122.pdf,PP-06_plasticker_sinox.pdf
+PET-01,PET,VANDEN (catalogue 2025),no,https://www.vandenrecycling.com/app/uploads/2025/07/VANDEN-PET-Catalogue-2025.pdf,PET-01_vanden_catalogue.pdf
+PET-02,PET,PET Recycling Team (GR 80),no,https://www.petrecyclingteam.com/sites/petrecyclingteam.at/files/2024-03/mdb_e_rpet_gr_80_11.11.2023.pdf,PET-02_prt_gr80.pdf
+PET-03,PET,PET Recycling Team (BL 80),no,https://www.petrecyclingteam.com/sites/petrecyclingteam.at/files/2024-03/mdb_e_rpet_bl_80_11.11.2023.pdf,PET-03_prt_bl80.pdf
+PET-04,PET,Alpek (Perpetual 80A),no,https://www.alpekpolyester.com/wp-content/uploads/2023/10/Perpetual-80A-PI.pdf,PET-04_alpek_perpetual_80a.pdf
+PET-05,PET,plasticker listing (rPET PFG 1011 pellet),no,https://plasticker.de/docs/recybase/43334_1734530806.pdf,PET-05_plasticker_pfg1011.pdf
+PET-06,PET,plasticker listing (rPET 0.80 pellets),yes,https://plasticker.de/docs/recybase/20030_1777640061.pdf,PET-06_plasticker_rpet_080.pdf

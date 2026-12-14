@@ -255,3 +255,6 @@ secrets/
 
 # Local-only notification settings (real email addresses)
 *.local.json
+
+# Third-party datasheets are used locally, never committed (see data/datasheets/manifest.csv)
+data/datasheets/pdf/
